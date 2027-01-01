@@ -1,8 +1,14 @@
 # PawKit Studio
 
+**[Open the interactive tour](https://kseniia-pskn.github.io/PawKit-Studio-Showcase/?lang=en)** · [Українська](README.uk.md)
+
 **A configurable iOS app builder for pet businesses**  ·  SwiftUI  ·  Swift Package Manager  ·  FastAPI  ·  PostgreSQL  ·  Alpha 4.1
 
 A dog school needs coursework and a practice diary. A hotel needs capacity checks and a handover report. PawKit Studio lets each business configure its own workflows, services and visual identity while sharing a Swift foundation.
+
+![Template selection, calendar and app branding](showcase.svg)
+
+_Interface illustrations with sample data._
 
 ## From business setup to an iOS app
 
@@ -53,6 +59,24 @@ The booking calendar checks staff availability and required resources. A pool se
 - Separate server workspaces for customer records, appointments, shared files and subscription simulations.
 - Version checks for concurrent updates and role-specific access to family data.
 
-**Project status** · Private alpha with test data. This public showcase contains product documentation only. App signing, distribution and live payments are outside the demo.
+## Architecture
+
+```mermaid
+flowchart TD
+    A["Browser builder"] --> B["Brand configuration"]
+    A --> C["Local template logs"]
+    B --> D["SwiftUI app and Swift package"]
+    D --> E["Personal pet journal"]
+    D -->|Sign in| F["FastAPI workspace"]
+    E -->|Opt-in sync| F
+    F --> G["PostgreSQL business records"]
+```
+
+## Roadmap
+
+- **Next test** · Follow one appointment through booking, staff notes and the family report.
+- **Under consideration** · Optional publication of services and available times in PawKolo.
+
+**Project status** · Private alpha with test data. The public repository contains the website and product documentation. Application source stays private. App signing, distribution and live payments are outside the demo.
 
 [Explore PawKolo, the community app for pet parents](https://github.com/kseniia-pskn/PawKolo)
